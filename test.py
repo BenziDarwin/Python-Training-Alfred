@@ -1,4 +1,11 @@
-def dig_pow(n, p):
-    return sum(list(map(lambda t: int(t[1]) ** (p + t[0]), enumerate(str(n))))) // n
+from functions_and_errors import check_password
 
-print(dig_pow(89,1))
+correct = False
+while correct == False:
+    pwd = input("Enter your password:\n")
+    try:
+        result = check_password(pwd)
+        print(result)
+        correct = True
+    except PermissionError as pe:
+        print(pe)
